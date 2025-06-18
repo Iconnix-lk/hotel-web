@@ -15,15 +15,38 @@ export function Header() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
   const navigationItems = [
     { name: "Rooms", href: "#rooms" },
-    { name: "Events", href: "#events" },
-    { name: "Dining", href: "#dining" },
     { name: "Facilities", href: "#facilities" },
+    { name: "Events", href: "#events" },
+    { name: "Testimonials", href: "#testimonials" },
     { name: "Gallery", href: "#gallery" },
     { name: "Contact", href: "#contact" },
   ];
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    e.preventDefault();
+    const targetId = href.substring(1); // Remove the # symbol
+    const targetElement = document.getElementById(targetId);
+
+    if (targetElement) {
+      const headerOffset = 80; // Account for fixed header height
+      const elementPosition = targetElement.getBoundingClientRect().top;
+      const offsetPosition =
+        elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      });
+    }
+
+    // Close mobile menu if open
+    setIsMenuOpen(false);
+  };
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -53,17 +76,17 @@ export function Header() {
                     : "text-white drop-shadow-md"
                 }`}
               >
-                Heritage Palace
+                GitLanka Hotels
               </h1>
-            </div>
-
+            </div>{" "}
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center space-x-8">
               {navigationItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
-                  className={`relative font-medium text-sm tracking-wide transition-all duration-300 hover:scale-105 group ${
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className={`relative font-medium text-sm tracking-wide transition-all duration-300 hover:scale-105 group cursor-pointer ${
                     isScrolled
                       ? "text-slate-700 hover:text-slate-900"
                       : "text-white/90 hover:text-white drop-shadow-sm"
@@ -74,7 +97,6 @@ export function Header() {
                 </a>
               ))}
             </nav>
-
             {/* Desktop CTA & Mobile Menu Button */}
             <div className="flex items-center space-x-4">
               {/* Desktop Contact Info */}
@@ -90,7 +112,7 @@ export function Header() {
                       isScrolled ? "text-slate-700" : "text-white/90"
                     }`}
                   >
-                    +94 123 456 789
+                    +94 71 912 7912
                   </span>
                 </div>
               </div>
@@ -136,27 +158,27 @@ export function Header() {
           ></div>
           <nav className="absolute top-16 left-0 right-0 bg-white shadow-2xl border-b border-slate-200">
             <div className="container mx-auto px-4 py-6">
+              {" "}
               {/* Mobile Navigation Links */}
               <div className="space-y-1">
                 {navigationItems.map((item) => (
                   <a
                     key={item.name}
                     href={item.href}
-                    onClick={closeMenu}
-                    className="block px-4 py-3 text-slate-700 font-medium hover:bg-slate-50 hover:text-slate-900 rounded-lg transition-all duration-200 hover:translate-x-1"
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className="block px-4 py-3 text-slate-700 font-medium hover:bg-slate-50 hover:text-slate-900 rounded-lg transition-all duration-200 hover:translate-x-1 cursor-pointer"
                   >
                     {item.name}
                   </a>
                 ))}
               </div>
-
               {/* Mobile Contact Info */}
               <div className="mt-6 pt-6 border-t border-slate-200">
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3 px-4">
                     <Phone className="w-5 h-5 text-slate-600" />
                     <span className="text-slate-700 font-medium">
-                      +94 123 456 789
+                      +94 71 912 7912
                     </span>
                   </div>
                   <div className="flex items-center space-x-3 px-4">
@@ -167,7 +189,6 @@ export function Header() {
                   </div>
                 </div>
               </div>
-
               {/* Mobile CTA Button */}
               <div className="mt-6 px-4">
                 <Button
