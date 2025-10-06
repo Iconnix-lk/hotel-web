@@ -27,11 +27,11 @@ export default function HomePage() {
       </div>
       <div id="gallery">
         <GallerySection />
+        <CTASection />
       </div>
       <div id="contact">
         <Footer />
       </div>
-      <CTASection />
     </main>
   );
 }

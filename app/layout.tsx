@@ -15,7 +15,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "GitLanka Hotels - Sri Lankan Hotel & Ceremony Hall",
+  title: "ICONNIX - Sri Lankan Hotel & Ceremony Hall",
   description:
     "Luxury Sri Lankan hotel and ceremony hall where heritage meets modern hospitality",
   generator: "v0.dev",

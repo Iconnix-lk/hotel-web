@@ -51,20 +51,13 @@ export function HeroSection() {
       </div>
 
       {/* Minimal Overlay */}
-      <div className="absolute inset-0 bg-black/40 w-full h-full" />
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm w-full h-full" />
 
       {/* Content */}
       <div className="relative z-10 flex items-center h-full w-full px-4">
         <div className="max-w-7xl mx-auto w-full">
           <div className="max-w-4xl">
-            <div
-              className="mb-8 animate-fade-in-up"
-              style={{ animationDelay: "0.2s" }}
-            >
-              <span className="inline-block px-6 py-3 bg-white/95 backdrop-blur-sm text-slate-900 text-sm font-medium tracking-wide uppercase rounded-sm shadow-sm">
-                Premium Sri Lankan Hospitality
-              </span>
-            </div>
+          
             <h1
               className="text-4xl md:text-6xl lg:text-8xl font-serif font-light text-white mb-8 leading-tight text-balance animate-fade-in-up"
               style={{ animationDelay: "0.4s" }}

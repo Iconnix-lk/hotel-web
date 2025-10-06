@@ -15,7 +15,7 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <h3 className="text-3xl font-serif font-light text-slate-900 mb-6">
-              GitLanka Hotels
+              ICONNIX
             </h3>
             <p className="text-slate-600 mb-8 max-w-md text-lg leading-relaxed font-light">
               Where Sri Lankan heritage meets contemporary elegance. Creating
@@ -85,7 +85,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-slate-200 pt-8 flex flex-col md:flex-row justify-between items-center w-full">
           <p className="text-slate-500 text-sm mb-4 md:mb-0 font-light">
-            © 2024 GitLanka Hotels. All rights reserved.
+            © 2024 ICONNIX. All rights reserved.
           </p>
           <div className="flex space-x-8 text-sm text-slate-500 font-light w-full">
             <a href="#" className="hover:text-slate-700 transition-colors">

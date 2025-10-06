@@ -76,7 +76,7 @@ export function Header() {
                     : "text-white drop-shadow-md"
                 }`}
               >
-                GitLanka Hotels
+                ICONNIX
               </h1>
             </div>{" "}
             {/* Desktop Navigation */}
@@ -112,7 +112,7 @@ export function Header() {
                       isScrolled ? "text-slate-700" : "text-white/90"
                     }`}
                   >
-                    +94 71 912 7912
+                    +94 75 3045 366
                   </span>
                 </div>
               </div>
@@ -178,7 +178,7 @@ export function Header() {
                   <div className="flex items-center space-x-3 px-4">
                     <Phone className="w-5 h-5 text-slate-600" />
                     <span className="text-slate-700 font-medium">
-                      +94 71 912 7912
+                      +94 75 3045 366
                     </span>
                   </div>
                   <div className="flex items-center space-x-3 px-4">
